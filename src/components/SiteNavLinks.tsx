@@ -1,9 +1,8 @@
 "use client";
 
 import NextLink from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
-import { Link } from "@/i18n/routing";
 
 interface SiteNavLinksProps {
   isHome?: boolean;
@@ -16,49 +15,67 @@ interface SiteNavLinksProps {
 export default function SiteNavLinks({
   isHome = false,
   variant = "themed",
-  activeBlog = false,
   showThemeSwitcher = false,
   locale: propLocale,
 }: SiteNavLinksProps) {
-  const t = useTranslations("navigation");
   const hookLocale = useLocale();
-
-  // Use prop locale if provided, otherwise fall back to hook
   const locale = propLocale || hookLocale;
+  const isFr = locale === "fr";
 
   const linkCls =
     variant === "dark"
       ? "text-gray-300 hover:text-white transition-colors"
       : "text-gray-700 dark:text-gray-200 hover:text-accent transition-colors";
 
-  const blogCls = activeBlog ? "text-accent font-semibold" : linkCls;
+  const links = [
+    {
+      id: "about",
+      label: isFr ? "À propos" : "About",
+    },
+    {
+      id: "skills",
+      label: isFr ? "Compétences" : "Skills",
+    },
+    {
+      id: "projects",
+      label: isFr ? "Projets" : "Projects",
+    },
+    {
+      id: "education",
+      label: isFr ? "Formation" : "Education",
+    },
+    {
+      id: "certifications",
+      label: isFr ? "Certifications" : "Certifications",
+    },
+    {
+      id: "contact",
+      label: "Contact",
+    },
+  ];
 
   return (
-    <div className="hidden md:flex items-center space-x-8">
-      {isHome ? (
-        <a href="#about" className={linkCls}>
-          {t("about")}
-        </a>
-      ) : (
-        <NextLink href={`/${locale}#about`} className={linkCls}>
-          {t("about")}
-        </NextLink>
+    <div className="hidden md:flex items-center gap-5 lg:gap-7">
+      {links.map((link) =>
+        isHome ? (
+          <a
+            key={link.id}
+            href={`#${link.id}`}
+            className={`${linkCls} text-sm lg:text-base whitespace-nowrap`}
+          >
+            {link.label}
+          </a>
+        ) : (
+          <NextLink
+            key={link.id}
+            href={`/${locale}#${link.id}`}
+            className={`${linkCls} text-sm lg:text-base whitespace-nowrap`}
+          >
+            {link.label}
+          </NextLink>
+        ),
       )}
-      {isHome ? (
-        <a href="#projects" className={linkCls}>
-          {t("projects")}
-        </a>
-      ) : (
-        <NextLink href={`/${locale}#projects`} className={linkCls}>
-          {t("projects")}
-        </NextLink>
-      )}
-      <Link href="/blog" className={blogCls}>
-        {t("blog")}
-      </Link>
-      <Link href="/contact" className={linkCls}>
-        {t("contact")}
-      </Link>
+
       {showThemeSwitcher && <ThemeSwitcher />}
     </div>
   );

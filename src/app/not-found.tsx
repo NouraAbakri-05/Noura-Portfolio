@@ -59,8 +59,7 @@ export default function NotFound() {
   // Use default English during SSR and before hydration
   const t = translations[mounted ? locale : "en"];
   const homeLink = mounted && locale === "fr" ? "/fr" : "/en";
-  const blogLink = mounted && locale === "fr" ? "/fr/blog" : "/en/blog";
-  const contactLink = mounted && locale === "fr" ? "/fr/contact" : "/en/contact";
+  const contactLink = mounted && locale === "fr" ? "/fr#contact" : "/en#contact";
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center">
@@ -76,12 +75,6 @@ export default function NotFound() {
               className="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-3 rounded-lg font-semibold transition-transform hover:scale-105"
             >
               {t.goHome}
-            </Link>
-            <Link
-              href={blogLink}
-              className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors"
-            >
-              {t.visitBlog}
             </Link>
             <Link
               href={contactLink}

@@ -1,9 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import Search from "@/components/Search";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { Link } from "@/i18n/routing";
 
@@ -15,43 +14,46 @@ interface MobileMenuProps {
   locale?: string;
 }
 
-export default function MobileMenu({
-  isHome = false,
-  hideAbout = false,
-  hideProjects = false,
-  hideBlog = false,
-}: MobileMenuProps) {
+export default function MobileMenu({ isHome = false, locale: propLocale }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
-  const t = useTranslations("navigation");
-  const tFooter = useTranslations("footer");
-  const menuRef = useRef<HTMLDivElement>(null);
+  const hookLocale = useLocale();
+  const locale = propLocale || hookLocale;
+  const isFr = locale === "fr";
 
-  // Generate unique IDs for accessibility
+  const menuRef = useRef<HTMLDivElement>(null);
   const menuPanelId = useId();
   const closeIconTitleId = useId();
   const menuIconTitleId = useId();
+
+  const links = [
+    { id: "about", label: isFr ? "À propos" : "About" },
+    { id: "skills", label: isFr ? "Compétences" : "Skills" },
+    { id: "projects", label: isFr ? "Projets" : "Projects" },
+    { id: "education", label: isFr ? "Formation" : "Education" },
+    { id: "certifications", label: "Certifications" },
+    { id: "contact", label: "Contact" },
+  ];
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    if (open) document.addEventListener("keydown", onKeyDown);
+
+    if (open) {
+      document.addEventListener("keydown", onKeyDown);
+    }
+
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // Prevent body scroll when menu is open
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = open ? "hidden" : "";
+
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
 
-  // Focus trap for mobile menu
   useEffect(() => {
     if (!open || !menuRef.current) return;
 
@@ -61,6 +63,7 @@ export default function MobileMenu({
       const focusableElements = menuRef.current!.querySelectorAll(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
       );
+
       const firstElement = focusableElements[0] as HTMLElement;
       const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
 
@@ -69,17 +72,27 @@ export default function MobileMenu({
           e.preventDefault();
           lastElement?.focus();
         }
-      } else {
-        if (document.activeElement === lastElement) {
-          e.preventDefault();
-          firstElement?.focus();
-        }
+      } else if (document.activeElement === lastElement) {
+        e.preventDefault();
+        firstElement?.focus();
       }
     };
 
     document.addEventListener("keydown", handleTabKey);
+
     return () => document.removeEventListener("keydown", handleTabKey);
   }, [open]);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+
+    element?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    setOpen(false);
+  };
 
   return (
     <div className="md:hidden">
@@ -88,7 +101,7 @@ export default function MobileMenu({
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         aria-controls={menuPanelId}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen((value) => !value)}
         className="inline-flex items-center justify-center rounded-md p-2 min-h-[44px] min-w-[44px] text-gray-300 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--accent)]"
       >
         {open ? (
@@ -133,96 +146,43 @@ export default function MobileMenu({
             aria-hidden="true"
             onClick={() => setOpen(false)}
           />
+
           <div
             ref={menuRef}
             className="relative ml-auto h-full w-64 sm:w-72 max-w-[75%] theme-panel p-5 shadow-xl overflow-y-auto"
           >
             <nav className="space-y-1 flex flex-col items-end text-right">
-              {!hideAbout &&
-                (isHome ? (
+              {links.map((item) =>
+                isHome ? (
                   <button
+                    key={item.id}
                     type="button"
-                    onClick={() => {
-                      const element = document.getElementById("about");
-                      element?.scrollIntoView({ behavior: "smooth" });
-                      setOpen(false);
-                    }}
+                    onClick={() => scrollToSection(item.id)}
                     className="block rounded px-2 py-2 text-base text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
-                    {t("about")}
+                    {item.label}
                   </button>
                 ) : (
                   <Link
-                    href={{ pathname: "/", hash: "about" }}
+                    key={item.id}
+                    href={{ pathname: "/", hash: item.id }}
                     onClick={() => setOpen(false)}
                     className="block rounded px-2 py-2 text-base text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                   >
-                    {t("about")}
+                    {item.label}
                   </Link>
-                ))}
-              {!hideProjects &&
-                (isHome ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const element = document.getElementById("projects");
-                      element?.scrollIntoView({ behavior: "smooth" });
-                      setOpen(false);
-                    }}
-                    className="block rounded px-2 py-2 text-base text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                  >
-                    {t("projects")}
-                  </button>
-                ) : (
-                  <Link
-                    href={{ pathname: "/", hash: "projects" }}
-                    onClick={() => setOpen(false)}
-                    className="block rounded px-2 py-2 text-base text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                  >
-                    {t("projects")}
-                  </Link>
-                ))}
-              {!hideBlog && (
-                <Link
-                  href="/blog"
-                  onClick={() => setOpen(false)}
-                  className="block rounded px-2 py-2 text-base text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                >
-                  {t("blog")}
-                </Link>
+                ),
               )}
-              <Link
-                href="/contact"
-                onClick={() => setOpen(false)}
-                className="block rounded px-2 py-2 text-base text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                {t("contact")}
-              </Link>
-              <div className="h-px my-2 w-full bg-[var(--panel-border)]" />
-              <div className="w-full flex justify-end mb-2">
-                <Search enableHotkey={false} />
-              </div>
+
+              <div className="h-px my-3 w-full bg-[var(--panel-border)]" />
+
               <div className="w-full flex justify-end mb-2">
                 <LanguageSwitcher />
               </div>
-              <div className="w-full flex justify-end mb-2">
+
+              <div className="w-full flex justify-end">
                 <ThemeSwitcher variant="mobile" />
               </div>
-              <div className="h-px my-2 w-full bg-[var(--panel-border)]" />
-              <Link
-                href="/terms"
-                onClick={() => setOpen(false)}
-                className="block rounded px-2 py-2 text-sm text-foreground/80 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                {tFooter("terms")}
-              </Link>
-              <Link
-                href="/privacy"
-                onClick={() => setOpen(false)}
-                className="block rounded px-2 py-2 text-sm text-foreground/80 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                {tFooter("privacy")}
-              </Link>
             </nav>
           </div>
         </div>

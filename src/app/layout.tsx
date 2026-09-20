@@ -15,32 +15,59 @@ const inter = Inter({
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
+
   title: {
-    default: "Portfolio | Full-Stack Developer",
-    template: "%s | Portfolio",
+    default: "Noura Abakri | Embedded Systems & IoT Engineer",
+    template: "%s | Noura Abakri",
   },
-  description: "Personal portfolio showcasing projects, blog posts, and contact information.",
-  applicationName: "Portfolio",
-  keywords: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Portfolio", "Web Developer"],
-  authors: [{ name: "Your Name" }],
-  creator: "Your Name",
+
+  description:
+    "Portfolio of Noura Abakri, Master's student in Computer Engineering and Embedded Systems, focused on embedded systems, IoT, artificial intelligence, computer vision, and intelligent solutions.",
+
+  applicationName: "Noura Abakri Portfolio",
+
+  keywords: [
+    "Noura Abakri",
+    "Embedded Systems",
+    "IoT",
+    "Computer Engineering",
+    "Artificial Intelligence",
+    "Computer Vision",
+    "ESP32",
+    "Arduino",
+    "Python",
+    "C++",
+    "Java",
+  ],
+
+  authors: [{ name: "Noura Abakri" }],
+  creator: "Noura Abakri",
+
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    title: "Portfolio | Full-Stack Developer",
-    description: "Personal portfolio showcasing projects, blog posts, and contact information.",
-    siteName: "Portfolio",
+    title: "Noura Abakri | Embedded Systems & IoT",
+    description:
+      "Computer Engineering and Embedded Systems portfolio featuring projects in embedded systems, IoT, AI, and software engineering.",
+    siteName: "Noura Abakri Portfolio",
   },
+
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio | Full-Stack Developer",
-    description: "Personal portfolio showcasing projects, blog posts, and contact information.",
-    creator: "@your_handle",
+    title: "Noura Abakri | Embedded Systems & IoT",
+    description:
+      "Computer Engineering and Embedded Systems portfolio featuring projects in embedded systems, IoT, AI, and software engineering.",
   },
+
   alternates: {
     canonical: "/",
+    languages: {
+      en: "/en",
+      fr: "/fr",
+    },
   },
+
   manifest: "/manifest.webmanifest",
 };
 

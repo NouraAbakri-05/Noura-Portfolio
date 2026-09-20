@@ -2,17 +2,17 @@ import { siteUrl } from "@/lib/seo";
 
 export async function GET() {
   const manifest = {
-    name: "Portfolio",
-    short_name: "Portfolio",
-    description: "Personal portfolio showcasing projects, blog posts, and contact information.",
+    name: "Noura Abakri Portfolio",
+    short_name: "Noura Abakri",
+    description:
+      "Portfolio of Noura Abakri, Master's student in Computer Engineering and Embedded Systems, focused on Embedded Systems, IoT, AI, and intelligent solutions.",
     start_url: "/",
     scope: "/",
     display: "standalone",
     background_color: "#0f172a",
-    theme_color: "#8b5cf6",
+    theme_color: "#22d3ee",
+
     icons: [
-      // Use the single scalable SVG icon for all platforms. Some platforms may
-      // still prefer PNGs, but the user requested SVG-only assets.
       {
         src: "/icon.svg",
         sizes: "any",
@@ -20,6 +20,7 @@ export async function GET() {
         purpose: "any maskable",
       },
     ],
+
     screenshots: [
       {
         src: `${siteUrl}/opengraph-image`,
@@ -28,11 +29,12 @@ export async function GET() {
         form_factor: "wide",
       },
     ],
-    categories: ["productivity", "portfolio", "development"],
+
+    categories: ["portfolio", "engineering", "technology"],
+
     shortcuts: [
-      { name: "Blog", url: "/blog" },
-      { name: "Projects", url: "/#projects" },
-      { name: "Contact", url: "/contact" },
+      { name: "Projects", url: "/en#projects" },
+      { name: "Contact", url: "/en#contact" },
     ],
   };
 

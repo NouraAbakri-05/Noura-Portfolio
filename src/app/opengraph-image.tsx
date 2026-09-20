@@ -11,25 +11,50 @@ export default function OpenGraphImage() {
         width: "100%",
         height: "100%",
         display: "flex",
+        flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        background: "linear-gradient(135deg, #0f172a 0%, #6d28d9 50%, #0f172a 100%)",
+        background: "linear-gradient(135deg, #020617 0%, #0f172a 45%, #164e63 100%)",
         color: "white",
-        fontSize: 64,
-        fontWeight: 800,
-        letterSpacing: "-0.02em",
         textAlign: "center",
+        padding: "80px",
       }}
     >
       <div
         style={{
-          padding: "40px 80px",
-          borderRadius: 24,
-          background: "rgba(0,0,0,0.25)",
-          border: "1px solid rgba(255,255,255,0.15)",
+          display: "flex",
+          fontSize: 30,
+          color: "#22d3ee",
+          fontWeight: 600,
+          marginBottom: 24,
+          letterSpacing: "0.08em",
         }}
       >
-        Your Portfolio
+        EMBEDDED SYSTEMS • IoT • AI
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          fontSize: 76,
+          fontWeight: 800,
+          letterSpacing: "-0.03em",
+          marginBottom: 24,
+        }}
+      >
+        Noura Abakri
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          fontSize: 34,
+          color: "#cbd5e1",
+          maxWidth: 900,
+          lineHeight: 1.4,
+        }}
+      >
+        Computer Engineering & Embedded Systems
       </div>
     </div>,
     size,

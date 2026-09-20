@@ -69,7 +69,7 @@ export default function GlobalError({
   // Use default English during SSR and before hydration
   const t = translations[mounted ? locale : "en"];
   const homeLink = mounted && locale === "fr" ? "/fr" : "/en";
-  const contactLink = mounted && locale === "fr" ? "/fr/contact" : "/en/contact";
+  const contactLink = mounted && locale === "fr" ? "/fr#contact" : "/en#contact";
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center">

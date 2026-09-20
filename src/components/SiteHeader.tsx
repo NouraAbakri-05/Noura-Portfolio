@@ -1,6 +1,5 @@
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import MobileMenu from "@/components/MobileMenu";
-import Search from "@/components/Search";
 import SiteNavLinks from "@/components/SiteNavLinks";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 import { Link } from "@/i18n/routing";
@@ -29,14 +28,11 @@ export default function SiteHeader({
               : "text-2xl font-bold text-foreground hover:text-accent transition-colors"
           }
         >
-          Portfolio
+          Noura Abakri
         </Link>
 
         <div className="flex items-center gap-4 md:gap-6">
           <SiteNavLinks isHome={isHome} variant={variant} activeBlog={activeBlog} locale={locale} />
-          <div className="hidden md:block">
-            <Search />
-          </div>
           <div className="hidden md:block">
             <LanguageSwitcher />
           </div>
