@@ -28,39 +28,59 @@ export default async function Home({ params }: Props) {
 
   const skillGroups = [
     {
-      title: isFr ? "Langages" : "Programming",
-      skills: ["Python", "C", "C++", "Java", "SQL", "JavaScript", "PHP"],
-    },
-    {
       title: isFr ? "Systèmes embarqués & IoT" : "Embedded Systems & IoT",
-      skills: ["ESP32", "Arduino", "Microcontrollers", "Sensors & Actuators", "IoT"],
+      skills: ["ESP32", "ESP32-CAM", "Raspberry Pi", "Arduino", "MQTT", "I²C", "SPI", "UART"],
     },
     {
-      title: isFr ? "IA & Data" : "AI & Data",
-      skills: ["Machine Learning", "Scikit-learn", "Pandas", "NumPy", "Data Analysis"],
+      title: isFr ? "Vision, robotique & Edge AI" : "Vision, Robotics & Edge AI",
+      skills: [
+        "Python",
+        "OpenCV",
+        "TensorFlow",
+        "TinyML",
+        "Scikit-learn",
+        isFr ? "ROS 2 (notions)" : "ROS 2 (fundamentals)",
+      ],
     },
     {
-      title: isFr ? "Web, Backend & Données" : "Web, Backend & Data",
-      skills: ["Flask", "FastAPI", "Spring Boot", "REST APIs", "MySQL", "SQL Server"],
+      title: isFr ? "Signal & électronique numérique" : "Signal & Digital Electronics",
+      skills: [
+        "MATLAB",
+        "Simulink",
+        "FIR / IIR",
+        "VHDL",
+        "FPGA",
+        "Intel Quartus",
+        "Proteus",
+        "EasyEDA",
+      ],
     },
     {
-      title: isFr ? "Outils & Technologies" : "Tools & Technologies",
-      skills: ["Git", "GitHub", "VS Code", "Jupyter", "MATLAB", "Proteus", "Java RMI"],
+      title: isFr ? "Programmation" : "Programming",
+      skills: ["C", "C++", "Python", "Java", "SQL", "JavaScript"],
+    },
+    {
+      title: isFr ? "Données & Cloud" : "Data & Cloud",
+      skills: ["Apache Spark", "Kafka", "Apache Hudi", "MinIO", "AWS S3", "AWS Lambda", "Docker"],
+    },
+    {
+      title: isFr ? "Outils & intégration" : "Tools & Integration",
+      skills: ["Git", "GitHub", "Linux / WSL", "Flask", "FastAPI", "Streamlit", "VS Code"],
     },
   ];
 
   const education = [
     {
-      date: isFr ? "2025 – Présent" : "2025 – Present",
+      date: "2025 – 2027",
       degree: isFr
-        ? "Master d’Excellence en Ingénierie Informatique et Systèmes Embarqués"
-        : "Master’s Degree of Excellence in Computer Engineering and Embedded Systems",
+        ? "Master 2 d’Excellence en Ingénierie Informatique et Systèmes Embarqués (IISE)"
+        : "Final-year Master of Excellence in Computer Engineering and Embedded Systems (IISE)",
       school: isFr
         ? "Université Ibn Zohr – Faculté des Sciences, Agadir"
         : "Ibn Zohr University – Faculty of Sciences, Agadir",
       detail: isFr
         ? "Vision Robotique et Artificielle, Systèmes Embarqués, IoT, Programmation Python Avancée, FPGA/VHDL, Traitement du Signal"
-        : "Computer Vision & Artificial Vision, Embedded Systems, IoT, Advanced Python Programming, FPGA/VHDL, Signal Processing",
+        : "Robotics & Computer Vision, Embedded Systems, IoT, Advanced Python Programming, FPGA/VHDL, Signal Processing",
     },
     {
       date: "2024 – 2025",
@@ -95,12 +115,55 @@ export default async function Home({ params }: Props) {
       detail: "",
     },
   ];
-  const projects = [
+  type Project = {
+    key: string;
+    stack: string[];
+    github?: string;
+    image?: string;
+    diagram?: string[];
+    label?: string;
+  };
+  const projects: Project[] = [
     {
-      key: "project_1",
-      stack: ["Java", "Java RMI", "Spring Boot", "MySQL", "REST API"],
-      github: "https://github.com/NouraAbakri-05/SuperMaroc-Distributed-System",
-      image: "/supermaroc-project.png",
+      key: "smartsort",
+      stack: ["Raspberry Pi 4", "ESP32-CAM", "Python", "OpenCV", "Sensors"],
+      diagram: ["ESP32-CAM", "Raspberry Pi", isFr ? "Tri robotisé" : "Robot sorting"],
+      label: "01 / EMBEDDED VISION",
+    },
+    {
+      key: "aegis",
+      stack: ["ESP32", "MQTT", "TinyML", "I²C", "Streamlit"],
+      github: "https://github.com/NouraAbakri-05/AEGIS-EDGE",
+      diagram: ["ESP32", "MQTT", "TinyML", "IoT"],
+      label: "02 / EDGE AI",
+    },
+    {
+      key: "dsp",
+      stack: ["MATLAB", "Simulink", "FIR", "IIR", "SNR", "MSE"],
+      diagram: [
+        isFr ? "Audio bruité" : "Noisy audio",
+        "FIR / IIR",
+        isFr ? "Évaluation" : "Evaluation",
+      ],
+      label: "03 / SIGNAL PROCESSING",
+    },
+    {
+      key: "smartgrid",
+      stack: ["MinIO", "Apache Hudi", "Spark", "Kafka", "Airflow"],
+      diagram: ["Bronze", "Silver", "Gold"],
+      label: "04 / DATA ENGINEERING",
+    },
+    {
+      key: "cloud",
+      stack: ["AWS S3", "AWS Lambda", "Python", "Pillow"],
+      diagram: ["S3", "Lambda", "S3"],
+      label: "05 / CLOUD COMPUTING",
+    },
+    {
+      key: "project_3",
+      stack: ["Python", "Flask", "Scikit-learn", "Proteus", "IoT"],
+      github: "https://github.com/NouraAbakri-05/AquaSmart-Agri",
+      image: "/aquasmart-project.png",
     },
     {
       key: "project_2",
@@ -109,13 +172,15 @@ export default async function Home({ params }: Props) {
       image: "/risk-analyzer-project.png",
     },
     {
-      key: "project_3",
-      stack: ["Python", "Flask", "Scikit-learn", "SQLite", "ESP8266", "IoT"],
-      github: "https://github.com/NouraAbakri-05/AquaSmart-Agri",
-      image: "/aquasmart-project.png",
+      key: "project_1",
+      stack: ["Java", "Java RMI", "Spring Boot", "MySQL", "REST API"],
+      github: "https://github.com/NouraAbakri-05/SuperMaroc-Distributed-System",
+      image: "/supermaroc-project.png",
     },
   ];
   const certifications = [
+    { title: "MATLAB Onramp", issuer: "MathWorks", year: "2026" },
+    { title: "Simulink Onramp", issuer: "MathWorks", year: "2026" },
     {
       title: "Machine Learning with Python",
       issuer: "freeCodeCamp",
@@ -144,7 +209,7 @@ export default async function Home({ params }: Props) {
                     : "Engineering • Embedded Systems • IoT • AI"}
                 </p>
 
-                <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 hero-title">
+                <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 hero-title">
                   {t("hero.greeting")}{" "}
                   <span className="text-accent-gradient">{t("hero.name")}</span>
                 </h1>
@@ -153,10 +218,16 @@ export default async function Home({ params }: Props) {
                   {t("hero.subtitle")}
                 </p>
 
-                <p className="text-gray-400 max-w-2xl mx-auto mb-9">
+                <div className="inline-flex flex-wrap justify-center items-center gap-2 rounded-full border border-accent px-4 py-2 text-sm font-semibold text-accent mb-6">
+                  <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-400" />
                   {isFr
-                    ? "Je conçois des solutions combinant logiciel, matériel, IoT et intelligence artificielle pour répondre à des problématiques concrètes."
-                    : "I build practical solutions combining software, hardware, IoT, and artificial intelligence to solve real-world engineering problems."}
+                    ? "Disponible pour un stage PFE · 15 février 2027 · 4 à 6 mois"
+                    : "Available for a final-year internship · 15 February 2027 · 4–6 months"}
+                </div>
+                <p className="text-gray-300 max-w-2xl mx-auto mb-9">
+                  {isFr
+                    ? "Je souhaite approfondir la conception de systèmes connectés et intelligents, de l’acquisition des capteurs à la vision embarquée et au traitement du signal."
+                    : "I am interested in connected intelligent systems, from sensor acquisition and embedded vision to digital signal processing."}
                 </p>
 
                 <div className="flex flex-wrap gap-4 justify-center hero-cta">
@@ -175,10 +246,10 @@ export default async function Home({ params }: Props) {
                   </AnimatedButton>
 
                   <AnimatedButton
-                    href={isFr ? "/NouraAbakriENG.pdf" : "/NouraAbakriFR.pdf"}
+                    href={isFr ? "/cv-noura-abakri-fr-2027.pdf" : "/cv-noura-abakri-en-2027.pdf"}
                     className="border border-accent text-accent px-7 py-3 rounded-lg font-semibold"
                   >
-                    {isFr ? "Télécharger le CV ↓" : "Download CV ↓"}
+                    {isFr ? "Télécharger mon CV (FR) ↓" : "Download my CV (EN) ↓"}
                   </AnimatedButton>
 
                   <AnimatedButton
@@ -240,19 +311,19 @@ export default async function Home({ params }: Props) {
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8">
                     <div className="theme-panel p-4">
-                      <div className="text-2xl font-bold text-accent">3+</div>
+                      <div className="text-2xl font-bold text-accent">{projects.length}</div>
                       <div className="text-sm text-gray-400">
                         {isFr ? "Projets principaux" : "Featured Projects"}
                       </div>
                     </div>
 
                     <div className="theme-panel p-4">
-                      <div className="text-2xl font-bold text-accent">2</div>
+                      <div className="text-2xl font-bold text-accent">{certifications.length}</div>
                       <div className="text-sm text-gray-400">Certifications</div>
                     </div>
 
                     <div className="theme-panel p-4 col-span-2 sm:col-span-1">
-                      <div className="text-2xl font-bold text-accent">4</div>
+                      <div className="text-2xl font-bold text-accent">5</div>
                       <div className="text-sm text-gray-400">{isFr ? "Langues" : "Languages"}</div>
                     </div>
                   </div>
@@ -267,7 +338,7 @@ export default async function Home({ params }: Props) {
           <div className="max-w-6xl mx-auto">
             <ScrollReveal>
               <p className="text-accent text-center font-semibold mb-3">
-                {isFr ? "EXPERTISE TECHNIQUE" : "TECHNICAL EXPERTISE"}
+                {isFr ? "COMPÉTENCES ACADÉMIQUES" : "ACADEMIC TECHNICAL SKILLS"}
               </p>
 
               <h2 className="text-4xl font-bold text-white text-center mb-12">
@@ -311,17 +382,47 @@ export default async function Home({ params }: Props) {
               </h2>
             </ScrollReveal>
 
-            <StaggerContainer className="grid lg:grid-cols-3 gap-8">
+            <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {projects.map((project) => (
                 <StaggerItem key={project.key}>
                   <article className="theme-panel overflow-hidden h-full flex flex-col">
-                    <div className="h-48 overflow-hidden bg-gray-900">
-                      <img
-                        src={project.image}
-                        alt={t(`projects.${project.key}.title`)}
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                      />
-                    </div>
+                    {project.image ? (
+                      <div className="h-48 overflow-hidden bg-gray-900">
+                        <img
+                          src={project.image}
+                          alt={t(`projects.${project.key}.title`)}
+                          className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div className="h-48 bg-slate-950 border-b border-white/10 p-5 flex flex-col justify-between overflow-hidden">
+                        <p className="text-xs tracking-widest font-mono text-teal-300">
+                          {project.label}
+                        </p>
+                        <div
+                          className="flex flex-wrap gap-2 items-center justify-center"
+                          aria-hidden="true"
+                        >
+                          {project.diagram?.map((node, index) => (
+                            <span
+                              key={`${node}-${index}`}
+                              className="inline-flex items-center gap-2"
+                            >
+                              {index > 0 && <span className="text-teal-400">→</span>}
+                              <span className="rounded-lg border border-teal-400/40 bg-teal-950/60 py-1.5 px-2 text-xs font-mono text-white">
+                                {node}
+                              </span>
+                            </span>
+                          ))}
+                        </div>
+                        <p className="text-[10px] uppercase tracking-widest text-slate-400">
+                          {isFr
+                            ? "Schéma de principe · Projet académique"
+                            : "Concept diagram · Academic project"}
+                        </p>
+                      </div>
+                    )}
 
                     <div className="p-6 flex flex-col flex-1">
                       <h3 className="text-xl font-semibold text-white mb-3">
@@ -343,9 +444,18 @@ export default async function Home({ params }: Props) {
                         ))}
                       </div>
 
-                      <AnimatedButton href={project.github} className="text-accent font-semibold">
-                        {t("projects.source_code")}
-                      </AnimatedButton>
+                      {project.github ? (
+                        <AnimatedButton
+                          href={project.github}
+                          className="text-accent font-semibold inline-flex min-h-11 items-center"
+                        >
+                          {t("projects.source_code")}
+                        </AnimatedButton>
+                      ) : (
+                        <span className="text-sm text-gray-400">
+                          {isFr ? "Projet universitaire" : "University project"}
+                        </span>
+                      )}
                     </div>
                   </article>
                 </StaggerItem>
@@ -425,12 +535,13 @@ export default async function Home({ params }: Props) {
               </h2>
             </ScrollReveal>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
               {[
                 [isFr ? "Arabe" : "Arabic", isFr ? "Langue maternelle" : "Native"],
                 ["Amazigh", isFr ? "Langue maternelle" : "Native"],
                 [isFr ? "Français" : "French", "C1"],
                 [isFr ? "Anglais" : "English", "B2"],
+                [isFr ? "Espagnol" : "Spanish", "A1"],
               ].map(([language, level]) => (
                 <div key={language} className="theme-panel p-5 text-center">
                   <div className="text-white font-semibold">{language}</div>
@@ -473,7 +584,11 @@ export default async function Home({ params }: Props) {
                     LinkedIn ↗
                   </AnimatedButton>
                 </div>
-                <p className="text-gray-500 text-sm mt-8">Agadir, Morocco</p>
+                <p className="text-gray-500 text-sm mt-8">
+                  {isFr
+                    ? "Agadir, Maroc · Mobilité Maroc et Europe"
+                    : "Agadir, Morocco · Open to opportunities in Morocco and Europe"}
+                </p>
               </div>
             </ScrollReveal>
           </div>

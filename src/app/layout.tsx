@@ -17,7 +17,7 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "Noura Abakri | Embedded Systems & IoT Engineer",
+    default: "Noura Abakri | Master 2 IISE · Embedded Systems & IoT",
     template: "%s | Noura Abakri",
   },
 
@@ -88,12 +88,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://vercel.com" crossOrigin="" />
-
-        {/* Preload critical CSS for better LCP */}
-        <link rel="preload" href="/globals.css" as="style" />
-
-        {/* Optimize first paint with critical rendering hints */}
-        <link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" />
       </head>
       <body className={inter.className}>
         {/* JSON-LD for the website. siteUrl is controlled server-side. */}

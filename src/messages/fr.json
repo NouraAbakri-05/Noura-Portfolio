@@ -9,14 +9,14 @@
   "hero": {
     "greeting": "Bonjour, je suis",
     "name": "Noura Abakri",
-    "subtitle": "Étudiante en Master d’Ingénierie Informatique et Systèmes Embarqués | Systèmes embarqués, IoT & solutions intelligentes",
+    "subtitle": "Étudiante en Master 2 IISE | Systèmes embarqués, IoT, robotique & vision",
     "cta_primary": "Voir mes projets",
     "cta_secondary": "Me contacter"
   },
   "about": {
     "title": "À propos de moi",
-    "description_1": "Je suis étudiante en Master d’Ingénierie Informatique et Systèmes Embarqués à l’Université Ibn Zohr à Agadir, avec un intérêt particulier pour les systèmes embarqués, l’IoT, l’intelligence artificielle et les solutions intelligentes connectées.",
-    "description_2": "J’aime transformer des idées techniques en projets concrets en combinant développement logiciel, microcontrôleurs, traitement des données et systèmes intelligents. Mon objectif est de continuer à développer des solutions reliant logiciel, matériel et applications réelles.",
+    "description_1": "Je suis étudiante en deuxième année du Master d’Excellence IISE à l’Université Ibn Zohr, Agadir. Je m’intéresse particulièrement aux systèmes embarqués, à l’IoT, à la robotique, à la vision artificielle et au traitement du signal.",
+    "description_2": "Mes projets universitaires m’ont appris à relier le logiciel et le matériel, à expérimenter et à travailler en équipe. Je recherche un PFE conventionné de 4 à 6 mois dès le 15 février 2027, dans un environnement d’ingénierie ou de recherche où je pourrai approfondir mes compétences.",
     "skills": ["C", "C++", "Python", "Java", "Arduino", "ESP32", "IoT", "SQL", "MATLAB", "Git"]
   },
   "projects": {
@@ -30,15 +30,35 @@
       "description": "Une application orientée cybersécurité développée avec FastAPI et Streamlit pour analyser les journaux d’authentification IoT, détecter les adresses IP suspectes et les échecs répétés, puis générer des scores de risque."
     },
     "project_3": {
-      "title": "AquaSmart – AgriTech",
-      "description": "Une application d’irrigation intelligente combinant Flask, SQLite et le machine learning pour analyser les données agricoles, prédire les besoins d’irrigation, estimer les quantités d’eau et surveiller les zones."
+      "title": "AquaSmart – Irrigation intelligente",
+      "description": "Prototype académique exploitant des données de capteurs simulées, des modèles Random Forest, Proteus et une interface Flask pour estimer les besoins d’irrigation."
     },
     "live_demo": "Voir le projet →",
-    "source_code": "GitHub →"
+    "source_code": "GitHub →",
+    "smartsort": {
+      "title": "SmartSort Fusion – Tri robotisé par vision",
+      "description": "Prototype de tri automatique associant vision embarquée, détection inductive et bras robotique. Au sein de l’équipe vision, j’ai préparé l’ESP32-CAM, le flux Wi-Fi vers le Raspberry Pi et intégré/testé la chaîne Python/OpenCV."
+    },
+    "aegis": {
+      "title": "AEGIS-EDGE – Microgrid solaire intelligente",
+      "description": "Prototype académique de gestion d’énergie à trois nœuds ESP32. Contribution à l’architecture, à la logique de décision et à l’intégration MQTT/TinyML. Validation logique sur données estimées ou simulées ; validation électrique complète restant à réaliser."
+    },
+    "dsp": {
+      "title": "Réduction de bruit audio – DSP",
+      "description": "Comparaison de filtres numériques FIR et IIR sous MATLAB et Simulink à 16 kHz. Analyse du rapport signal/bruit (SNR) et de l’erreur quadratique moyenne (MSE) pour évaluer les résultats. Projet achevé."
+    },
+    "smartgrid": {
+      "title": "Smart Grid Big Data – Data Lake",
+      "description": "Projet collaboratif de supervision de données énergétiques. Responsable de la partie Data Lake : architecture Bronze/Silver/Gold, MinIO et Apache Hudi, intégrée à une chaîne de traitement Spark. Projet achevé."
+    },
+    "cloud": {
+      "title": "AWS Thumbnail Generator",
+      "description": "Projet de cloud computing : génération de miniatures d’images avec une architecture événementielle, deux buckets Amazon S3 et une fonction AWS Lambda en Python/Pillow."
+    }
   },
   "contact": {
     "title": "Restons en contact",
-    "subtitle": "Vous êtes intéressé par mon travail, une opportunité de stage, un projet technique ou une collaboration ? N’hésitez pas à me contacter.",
+    "subtitle": "Je suis disponible pour un stage PFE en systèmes embarqués, IoT, robotique, vision ou traitement du signal au Maroc ou en Europe. Échangeons sur votre sujet de recherche ou d’ingénierie.",
     "cta": "Me contacter"
   },
   "search": {

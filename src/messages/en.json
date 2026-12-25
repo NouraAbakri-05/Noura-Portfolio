@@ -9,14 +9,14 @@
   "hero": {
     "greeting": "Hello, I'm",
     "name": "Noura Abakri",
-    "subtitle": "Computer Engineering & Embedded Systems Master's Student | Embedded Systems, IoT & Intelligent Solutions",
+    "subtitle": "Final-year Master’s student (IISE) | Embedded Systems, IoT, Robotics & Vision",
     "cta_primary": "View My Projects",
     "cta_secondary": "Contact Me"
   },
   "about": {
     "title": "About Me",
-    "description_1": "I'm a Master's student in Computer Engineering and Embedded Systems at Ibn Zohr University in Agadir, Morocco, with a strong interest in embedded systems, IoT, artificial intelligence, and intelligent connected solutions.",
-    "description_2": "I enjoy turning technical ideas into practical projects by combining software development, microcontrollers, data processing, and intelligent systems. My goal is to keep developing solutions that connect software, hardware, and real-world applications.",
+    "description_1": "I am a final-year Master of Excellence student in Computer Engineering and Embedded Systems (IISE) at Ibn Zohr University, Agadir. My interests include embedded systems, IoT, robotics, computer vision and digital signal processing.",
+    "description_2": "My academic projects have taught me to link software with hardware, experiment and work collaboratively. I am seeking a 4–6 month final-year internship from 15 February 2027 in an engineering or research environment where I can develop my skills.",
     "skills": ["C", "C++", "Python", "Java", "Arduino", "ESP32", "IoT", "SQL", "MATLAB", "Git"]
   },
   "projects": {
@@ -30,15 +30,35 @@
       "description": "A security-focused application built with FastAPI and Streamlit to analyze IoT authentication logs, detect suspicious IP addresses and repeated failures, and generate risk scores."
     },
     "project_3": {
-      "title": "AquaSmart – AgriTech",
-      "description": "An intelligent irrigation application combining Flask, SQLite, and machine learning to analyze agricultural data, predict irrigation needs, estimate water quantities, and monitor zones."
+      "title": "AquaSmart – Smart irrigation",
+      "description": "Academic prototype using simulated sensor data, Random Forest models, Proteus and a Flask interface to estimate irrigation needs."
     },
     "live_demo": "View Project →",
-    "source_code": "GitHub →"
+    "source_code": "GitHub →",
+    "smartsort": {
+      "title": "SmartSort Fusion – Vision-guided robotic sorting",
+      "description": "An academic sorting prototype combining embedded vision, inductive sensing and a robotic arm. On the vision team, I prepared the ESP32-CAM, Wi-Fi video stream to Raspberry Pi, and integrated/tested the Python/OpenCV vision chain."
+    },
+    "aegis": {
+      "title": "AEGIS-EDGE – Intelligent solar microgrid",
+      "description": "Three-node ESP32 academic energy-management prototype. I contributed to the architecture, decision logic and MQTT/TinyML integration. Logical validation used estimated or simulated data; full electrical validation remains to be completed."
+    },
+    "dsp": {
+      "title": "Audio Noise Reduction – DSP",
+      "description": "Compared FIR and IIR digital filters in MATLAB and Simulink at 16 kHz. Used signal-to-noise ratio (SNR) and mean squared error (MSE) to evaluate results. Completed course project."
+    },
+    "smartgrid": {
+      "title": "Smart Grid Big Data – Data Lake",
+      "description": "Collaborative energy-data monitoring project. My contribution focused on the Bronze/Silver/Gold data lake, MinIO and Apache Hudi, integrated with a Spark data pipeline. Completed course project."
+    },
+    "cloud": {
+      "title": "AWS Thumbnail Generator",
+      "description": "Cloud computing project: event-driven image thumbnail generation using two Amazon S3 buckets and a Python/Pillow AWS Lambda function."
+    }
   },
   "contact": {
     "title": "Let's Connect",
-    "subtitle": "Interested in my work, an internship opportunity, a technical project, or a collaboration? Feel free to get in touch.",
+    "subtitle": "I am available for a final-year internship in embedded systems, IoT, robotics, vision or signal processing in Morocco or Europe. Let’s discuss your engineering or research topic.",
     "cta": "Contact Me"
   },
   "search": {
